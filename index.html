@@ -212,6 +212,9 @@ footer{background:var(--card-2); border-top:1px solid var(--line)}
 .modal .mimg .sku-water{font-family:"Space Mono",monospace; font-weight:700; font-size:40px; color:color-mix(in srgb,var(--chestnut) 40%,transparent)}
 .modal .mleft{position:relative; display:flex; flex-direction:column}
 .modal .mimg{overflow:hidden}
+.mimg-price{position:absolute;left:12px;bottom:12px;z-index:3;background:var(--chestnut);color:var(--bg);font-family:"Space Mono",monospace;font-weight:700;font-size:18px;padding:6px 14px;border-radius:999px;box-shadow:0 6px 16px -8px rgb(0 0 0/.5)}
+.mimg-price s{font-size:12px;font-weight:400;opacity:.75;margin-left:4px}
+.modal .mprice{margin-top:10px}
 .modal .mimg.has-img{background:#fff}
 .modal .mimg.has-img .sku-water,.modal .mimg.has-img .glyph{display:none}
 .modal .mimg.has-img.imgfail .sku-water,.modal .mimg.has-img.imgfail .glyph{display:block}
@@ -785,17 +788,18 @@ function openModal(p){
           : ''}
         <span class="sku-water">${p.sku.length>7?p.sku.slice(0,7):p.sku}</span>
         <span class="glyph" style="position:absolute;bottom:16px;right:16px;opacity:.35">${BOOT}</span>
+        <span class="mimg-price">${p.poa?'價格請 LINE 洽詢':`NT$${p.price.toLocaleString()}${p.orig?` <s>NT$${p.orig.toLocaleString()}</s>`:''}`}</span>
       </div>
       ${(()=>{const t=[];(p.cols||[]).forEach((c,i)=>{if(p.cimg&&p.cimg[c])t.push(`<button class="mthumb${i===0?' on':''}" data-u="${p.cimg[c]}"><img src="${p.cimg[c]}" alt="${CN[c]||c}" loading="lazy"></button>`);});(p.gal||[]).forEach(u=>{t.push(`<button class="mthumb" data-u="${u}"><img src="${u}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></button>`);});return t.length>1?`<div class="mthumbs">${t.join('')}</div>`:'';})()}
     </div>
     <div class="mbody">
       <div class="sku">${p.sku}</div>
       <h3>${p.name}</h3>
+      <div class="mprice">${p.poa?`<span class="poa">價格 · 請 LINE 洽詢</span>`:`<span class="cur">NT$</span><span class="num${p.bf==="sale"?' bfp':p.orig?' sale':''}">${p.price.toLocaleString()}</span>${p.orig?`<s class="orig">原價 NT$${p.orig.toLocaleString()}</s>`:''}`}</div>
       <div class="cat">${p.cat} · 澳洲正品</div>
       ${p.desc?`<div class="mdesc">${p.desc}</div>`:''}
       ${p.cols.length?`<div class="mrow"><div class="lbl">顏色</div><div class="dots">${p.cols.map((c,gi)=>`<button class="cswatch${gi===0?' on':''}" data-color="${c}" data-u="${p.cimg?p.cimg[c]:''}" title="${CN[c]||c}" aria-label="${CN[c]||c}"><span class="dot" style="background:${COLORS[c]||'#ccc'}"></span></button>`).join('')}</div></div>`:''}
       ${p.sizes.length?`<div class="mrow"><div class="lbl">尺寸</div><div class="msizes">${p.sizes.map(s=>`<span>${s}</span>`).join('')}</div></div>`:''}
-      <div class="mprice">${p.poa?`<span class="poa">價格 · 請 LINE 洽詢</span>`:`<span class="cur">NT$</span><span class="num${p.bf==="sale"?' bfp':p.orig?' sale':''}">${p.price.toLocaleString()}</span>${p.orig?`<s class="orig">原價 NT$${p.orig.toLocaleString()}</s>`:''}`}</div>
       ${p.bf?`<div class="bfnote"><b>BLACK FRIDAY 黑五限定</b>${p.bf==="sale"?`黑五特價 ${Math.floor((1-p.price/p.orig)*100)}% OFF・這款還有活動加購：<b>OZLIFE 澳洲100%純羊毛圍巾 NT$1,099</b>`:`指定款式 <b>UGG 耳罩加購只要 NT$999</b>`}<br><span>加購品數量有限，售完不補・加購價僅限搭配黑五專區指定鞋款・活動至 11/28 23:59 止</span></div>`:''}
       <div class="mnote">此價格為個人顧客購買售價，亦為代理最低販售價。代理價格請另外洽詢。</div>
       <div class="mcta">
